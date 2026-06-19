@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guess My Number</title>
+
+  <!-- Police moderne depuis Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Notre feuille de style -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==============================
+       ÉCRAN 1 : CHOIX DU NIVEAU
+  ============================== -->
+  <div id="screen-level" class="screen active">
+
+    <div class="glass-card">
+
+      <!-- Logo et titre -->
+      <div class="logo-area">
+        <h1 class="game-title">Guess My Number</h1>
+        <p class="game-subtitle">Devinez le nombre secret !</p>
+      </div>
+
+      <!-- Meilleur score sauvegardé -->
+      <div class="highscore-banner" id="global-highscore-banner">
+        <span class="hs-label">Meilleur score</span>
+        <span class="hs-value" id="global-highscore-value">—</span>
+      </div>
+
+      <!-- Boutons de sélection du niveau -->
+      <p class="section-title text-center">Choisissez un niveau</p>
+
+      <div class="level-grid">
+
+        <button class="level-btn" id="btn-easy">
+          <div class="level-info">
+            <span class="level-name">Facile</span>
+            <span class="level-desc">1 à 10 · 10 essais</span>
+          </div>
+        </button>
+
+        <button class="level-btn" id="btn-medium">
+          <div class="level-info">
+            <span class="level-name">Moyen</span>
+            <span class="level-desc">1 à 50 · 7 essais</span>
+          </div>
+        </button>
+
+        <button class="level-btn" id="btn-hard">
+          <div class="level-info">
+            <span class="level-name">Difficile</span>
+            <span class="level-desc">1 à 100 · 5 essais</span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==============================
+       ÉCRAN 2 : JEU
+  ============================== -->
+  <div id="screen-game" class="screen">
+
+    <div class="glass-card game-card">
+
+      <!-- En-tête du jeu -->
+      <div class="game-header">
+        <button class="back-btn" id="btn-back">← Niveaux</button>
+        <div class="game-meta">
+          <div id="current-level-tag" class="level-tag tag-easy">Facile</div>
+          <div id="current-range-tag" class="range-tag">1 – 10</div>
+        </div>
+        <div class="highscore-mini">Best: <span id="mini-highscore">—</span></div>
+      </div>
+
+      <!-- Titre principal -->
+      <div class="game-hero">
+        <h2 class="secret-label">Devinez le nombre</h2>
+        <p class="secret-range" id="secret-range-hint">entre <strong>1</strong> et <strong>10</strong></p>
+      </div>
+
+      <!-- Barre de progression des essais -->
+      <div class="attempts-section">
+        <div class="attempts-bar-container">
+          <div class="attempts-bar" id="attempts-bar"></div>
+        </div>
+        <p class="attempts-text">
+          <span id="attempts-left">10</span> essai<span id="attempts-plural">s</span> restant<span id="attempts-plural2">s</span>
+        </p>
+      </div>
+
+      <!-- Zone de saisie -->
+      <div class="input-section">
+        <div class="input-wrapper">
+          <input
+            type="number"
+            id="guess-input"
+            class="guess-input"
+            placeholder="Votre nombre…"
+          />
+          <button class="submit-btn" id="btn-submit">OK</button>
+        </div>
+        <!-- Message d'erreur de saisie -->
+        <p class="input-error" id="input-error"></p>
+      </div>
+
+      <!-- Feedback après chaque essai -->
+      <div class="feedback-area">
+        <div class="feedback-message" id="feedback-message"></div>
+      </div>
+
+      <!-- Résultat final (victoire ou défaite) -->
+      <div class="result-overlay" id="result-overlay">
+        <div class="result-content">
+          <div class="result-emoji" id="result-emoji"></div>
+          <h3 class="result-title" id="result-title"></h3>
+          <p class="result-subtitle" id="result-subtitle"></p>
+          <p class="result-score" id="result-score"></p>
+          <button class="replay-btn" id="btn-replay">Rejouer</button>
+        </div>
+      </div>
+
+
+
+      <!-- Historique des essais -->
+      <div class="history-section">
+        <p class="section-title text-center">Historique des essais</p>
+        <div class="history-list" id="history-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Notre script JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
